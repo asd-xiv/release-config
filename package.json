@@ -1,8 +1,8 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "@asd14/semantic-release-config",
-  "version": "2.0.0",
-  "description": "ASD14's reusable semantic-release config",
+  "name": "@asd14/release-config",
+  "version": "0.1.0",
+  "description": "ASD14's `commitlint` and `semantic-release` configs, which agree on what each commit type releases, for a package or an npm workspace",
   "license": "MIT",
   "sideEffects": false,
   "publishConfig": {
@@ -10,42 +10,66 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/asd-xiv/semantic-release-config.git"
+    "url": "git+https://github.com/asd-xiv/release-config.git"
   },
   "files": [
     "src",
-    "!src/**/*.test.js"
+    "!src/**/*.test.js",
+    "!src/_test-utils",
+    "docs",
+    ".ai/skills"
   ],
   "type": "module",
   "exports": {
-    ".": "./src/index.js",
+    "./semantic-release": "./src/semantic-release/index.js",
+    "./semantic-release/with-release-commit": "./src/semantic-release/with-release-commit.js",
+    "./multi-semantic-release": "./src/multi-semantic-release/index.cjs",
+    "./commitlint": "./src/commitlint/index.js",
     "./package.json": "./package.json"
   },
   "scripts": {
     "----UTIL": "",
     "prepare": "git config --local core.hooksPath .githook",
-    "---BUILD": "",
-    "prerelease:local": "[ -f package-lock.json ] || { echo 'No package-lock.json found, run `npm install` first'; exit 1; }",
-    "release:local": "semantic-release --no-ci",
+    "format": "prettier --write . && eslint --fix .",
     "----CODE-ANALYSIS": "",
-    "unit-test": "node --test 'src/**/*.test.js'"
+    "lint": "eslint --quiet . && prettier --check .",
+    "typecheck": "tsc",
+    "unit-test": "node --test"
   },
   "dependencies": {
-    "@semantic-release/commit-analyzer": "^13.0.1",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@semantic-release/commit-analyzer": "^14.0.0-beta.5",
     "@semantic-release/exec": "^7.1.0",
     "@semantic-release/git": "^11.0.1",
     "@semantic-release/github": "^12.0.11",
-    "@semantic-release/npm": "^13.2.0",
+    "@semantic-release/npm": "^14.0.0-beta.3",
     "@semantic-release/release-notes-generator": "^15.0.0-beta.4",
     "conventional-changelog-conventionalcommits": "^10.4.1"
   },
   "peerDependencies": {
+    "@anolilab/multi-semantic-release": "^4.6.4",
+    "@commitlint/cli": "^21",
     "semantic-release": "^26"
   },
+  "peerDependenciesMeta": {
+    "@anolilab/multi-semantic-release": {
+      "optional": true
+    },
+    "semantic-release": {
+      "optional": true
+    }
+  },
   "devDependencies": {
-    "@commitlint/cli": "^21.2.4",
-    "@commitlint/config-conventional": "^21.2.4",
-    "semantic-release": "^26.0.1"
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/lint": "^21.3.0",
+    "@commitlint/load": "^21.3.0",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "semantic-release": "^26.0.2",
+    "typescript": "^7.0.2"
   },
   "engines": {
     "node": ">=26.13"

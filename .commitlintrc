@@ -1,4 +1,3 @@
 {
-  "extends": ["@commitlint/config-conventional"],
-  "rules": {}
+  "extends": ["./src/commitlint/index.js"]
 }

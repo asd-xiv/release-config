@@ -1,5 +1,5 @@
 {
   "$schema": "https://json.schemastore.org/semantic-release.json",
   "branches": ["main"],
-  "extends": "./src/index.js"
+  "extends": "./src/semantic-release/with-release-commit.js"
 }

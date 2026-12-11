@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
   "name": "@asd14/release-config",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "ASD14's `commitlint` and `semantic-release` configs, which agree on what each commit type releases, for a package or an npm workspace",
   "license": "MIT",
   "sideEffects": false,
